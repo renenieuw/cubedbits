@@ -15,7 +15,7 @@ import (
 )
 
 
-func LoadSpriteSheetsFromJson(data []byte, lib string, name string, imgName string) (map[string]c.SpriteSheet, error) {
+func LoadSpriteSheetsFromJson(data []byte, lib string, name string, imgName string, prefix string) (map[string]c.SpriteSheet, error) {
 	logger := slog.Default().With("Context","Loader.LoadSpritesheets")
 	logger.Debug("LoadSpriteSheetsFromJson: ", "lib", lib, "imgName", imgName)
 

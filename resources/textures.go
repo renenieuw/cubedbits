@@ -6,7 +6,7 @@ import (
 	"maps"
 	"strings"
 	"sync/atomic"
-
+    "github.com/hajimehoshi/ebiten/v2"
 	"github.com/renenieuw/cubedbits/components"
 )
 
@@ -15,7 +15,10 @@ var defaultTextures atomic.Pointer[Textures]
 
 type Textures struct {
 	Spritesheets map[string]components.SpriteSheet
+	Textures map[string]*ebiten.Image
+	Bla string
 }
+
 
 func SetDefault(t *Textures){
 	defaultTextures.Store(t)

@@ -78,6 +78,8 @@ type SpriteRender struct {
 	SpriteGroup string
 	// Draw options
 	Options ebiten.DrawImageOptions
+
+	RenderToTexture string
 }
 
 // Transform origin variants

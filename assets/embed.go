@@ -48,6 +48,10 @@ var (
 	Assets map[string]func(string)[]byte
 )
 
+var (
+	Testt int
+)
+
 type Menu interface {
 	getItems() int
 }

@@ -118,7 +118,7 @@ func main() {
 	r.SpriteSheets = &sse
 
 	spr := vv.GetSpriteRender("Tiles/O.png")
-	logger.Debug("GetTexture found it" + spr.SpriteGroup)
+	logger.Debug("GetTexture found it" + spr.SpriteGroup,"Dump", vv)
 	logger.Debug(fmt.Sprintf( "GetTexture found it %d", spr.SpriteNumber))
 
 

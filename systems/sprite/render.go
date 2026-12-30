@@ -9,20 +9,27 @@ import (
 	ecs "github.com/mlange-42/ark/ecs"
 	c "github.com/renenieuw/cubedbits/components"
 	m "github.com/renenieuw/cubedbits/math"
+	"github.com/renenieuw/cubedbits/resources"
 )
 
 func RenderSpriteSystem(world *ecs.World, screen *ebiten.Image) {
 	logger := slog.Default().With("Context","Engine.Draw.SpriteSystem")
 	logger.Debug("Rendering")
 
+	var tex = resources.Default()
+
 	filter := ecs.NewFilter1[c.SpriteRender](world)
 
 	query := filter.Query()
 	for query.Next() {
 		sr := query.Get()
+		if(sr.RenderToTexture == "") {
+			drawImageWithWrap(screen, sr)
+		} else {
 
-		drawImageWithWrap(screen, sr)
-
+			tex := tex.Textures[sr.RenderToTexture]
+			drawImageWithWrap(tex, sr)
+		}
 	}
 }
 
