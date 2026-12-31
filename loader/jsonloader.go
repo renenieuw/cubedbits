@@ -4,7 +4,9 @@ import (
 	"bytes"
 	"image"
 	_ "image/png"
+	"io/fs"
 	"log/slog"
+	"path/filepath"
 	"sort"
 	"strings"
 
@@ -12,7 +14,33 @@ import (
 	"github.com/renenieuw/cubedbits/assets"
 	c "github.com/renenieuw/cubedbits/components"
 	"github.com/renenieuw/cubedbits/libraries/texturepacker"
+	"github.com/renenieuw/cubedbits/resources"
 )
+
+func LoadSpriteSheetsFromFS(fsys fs.FS, lib string) (*resources.Textures, error) {
+	tex := &resources.Textures{}
+	err := fs.WalkDir(fsys, ".", func(filePath string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() || !strings.HasSuffix(strings.ToLower(d.Name()), ".json") {
+			return err
+		}
+		data, err := fs.ReadFile(fsys, filePath)
+		if err != nil {
+			return err
+		}
+		base := strings.TrimSuffix(d.Name(), filepath.Ext(d.Name()))
+		ss, err := LoadSpriteSheetsFromJson(data, lib, strings.ToLower(base), "", "")
+		if err != nil {
+			return err
+		}
+		tex.AddSpritesheet(ss)
+		return nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	resources.SetDefault(tex)
+	return tex, nil
+}
 
 
 func LoadSpriteSheetsFromJson(data []byte, lib string, name string, imgName string, prefix string) (map[string]c.SpriteSheet, error) {
@@ -23,6 +51,10 @@ func LoadSpriteSheetsFromJson(data []byte, lib string, name string, imgName stri
 	if err != nil {
 		slog.Error("LoadSpriteSheetsFromJson error","error", err)
 		return nil, err
+	}
+
+	if imgName == "" && sheet.Meta != nil {
+		imgName = sheet.Meta.Image
 	}
 
 	img, _, err := image.Decode(bytes.NewReader(assets.GetAssetByLib(lib,string(imgName)) ))
